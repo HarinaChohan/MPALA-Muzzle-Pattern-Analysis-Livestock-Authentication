@@ -12,24 +12,6 @@ The results suggest that combining a dedicated muzzle detector with an embedding
 <img width="748" height="257" alt="image" src="https://github.com/user-attachments/assets/a4f02a14-8870-464e-ac12-e14618f95c4d" />
 
 ### Week-by-Week Methodology
-4-Week Milestone Roadmap
-#### Week 1: Field Protocol, Dataset Ingestion & Strict ID Partitioning
-● Field Protocol and Image Review: Analyze field capture constraints,and images captured using smartphone cameras under early morning and afternoon natural light.
-● Data Hygiene & Partitioning: Implement a custom PyTorch Dataset loader that iterates over individual cattle folders and splits data 70% Train / 30% Test strictly by animal_id. Verify that zero images from a training animal appear in validation/test sets to prevent data leakage.
-● Deliverable: EDA notebook detailing class frequencies per animal, image resolution distribution, and a data-splitter script guaranteeing zero ID overlap across splits.
-#### Week 2: Preprocessing, YOLO ROI Detection & Model Development
-● Preprocessing Pipeline: Apply Contrast-Limited Adaptive Histogram Equalization (CLAHE) with a clipping limit and unsharp mask sharpening filters to highlight minute dermatoglyphic bead and ridge structures.
-● YOLO ROI Extraction: Integrate a pre-trained or custom-trained YOLO model (e.g., YOLOv5/v7) to detect bounding boxes around muzzle patterns, automatically cropping and resizing images to pixels. 300×300
-● Model Development: Set up transfer learning using pre-trained ImageNet weights on VGG16_BN and ResNet50 architectures. Fine-tune custom fully connected classification heads using SGD or Adam optimizers with dynamic learning rate decay.
-● Deliverable: Modular PyTorch preprocessing module, cropped YOLO ROI output samples, and baseline training loss/accuracy curves across 30–50 epochs.
-#### Week 3: Class Imbalance & Deep Embedding Learning
-● Weighted Cross-Entropy (WCE): Implement a weighted loss function that dynamically scales loss penalization inversely proportional to class image counts, boosting accuracy for minority cattle classes with few images.
-● Heavy Data Augmentation: Apply randomized rotations ( to ), horizontal flipping, −15◦15◦brightness jittering, Gaussian blur, blackout masks, and salt-and-pepper noise to simulate real-world farm conditions.
-● Metric Learning / FaceNet (Advanced Extension): Implement Triplet Loss (Anchor, Positive, Negative) to train a ResNet50 backbone to output normalized 128-dimensional biometric embedding vectors.
-● Deliverable: Comparative ablation table showing accuracy gains before and after WCE loss and augmentation.
-#### Week 4: Robustness Testing, Latency & Final Evaluation
-● Lossy Compression Experiments: Evaluate model accuracy under discrete levels of lossy JPEG image compression (retaining 100%, 50%, and 25% of original quality using Pillow/DCT) to simulate low-bandwidth rural or mobile deployment.
-● Inference Speed Benchmarking: Compute mean processing latency per image (ms/image) and model loading times on CPU vs. GPU hardware.
-● Visualizations & Report: Generate t-SNE plots mapping 128-d feature embeddings into 2D space to display clear cluster separation between individual animals. Submit your report and a live demo notebook.
+4-Week Milestone Roadmap.
 
 <img width="1118" height="166" alt="image" src="https://github.com/user-attachments/assets/c8aca14d-67b9-4889-90ab-3af446a64362" />
